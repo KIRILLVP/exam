@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+{% block title %}Отзыв - Конференции.РФ{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+<div class="col-md-8 col-lg-6">
+<div class="card shadow-sm">
+<div class="card-body p-4">
+<h2 class="card-title mb-4">
+<h2>
+<i class="bi bi-star"></i> Отзыв о мероприятии
+</h2
+<p class="text-muted">
+Заявка: <strong>{{ booking.room.name }}</strong>,
+Дата: <strong>{{ booking.date_start|date:"d.m.Y" }}</strong>
+</p>
+<form method="post" novalidate>
+{% csrf_token %}
+{% for field in form %}
+<div class="mb-3">
+<label for="{{ field.id_for_label }}"
+class="form-label">
+{{ field.label }}
+</label>
+{{ field }}
+{% for error in field.errors %}
+<div class="text-danger small mt-1">{{ error }}</div>
+{% endfor %}
+</div>
+{% endfor %}
+<div class="d-flex gap-2">
+<button type="submit" class="btn btn-success">
+<i class="bi bi-check-circle"></i> Отправить отзыв
+</button>
+<a href="{% url 'cabinet' %}" class="btn
+btn-outline-secondary">
+Отмена
+</a>
+</div>
+</form>
+</div>
+</div>
+</div>
+</div>
+{% endblock %}

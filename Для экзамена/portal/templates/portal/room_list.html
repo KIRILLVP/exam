@@ -1,0 +1,77 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ type_title }} - Конференции.РФ{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-10">
+
+        <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+            <h1 class="mb-0">{{ type_title }}</h1>
+            <a href="{% url 'home' %}" class="btn btn-outline-secondary btn-sm">
+                На главную
+            </a>
+        </div>
+
+        {% if rooms %}
+            <div class="row g-4">
+                {% for room in rooms %}
+                    <div class="col-md-6 col-lg-4">
+                        <div class="card h-100 shadow-sm room-card">
+                            {% if room.image %}
+                                <img src="{{ room.image.url }}"
+                                     class="card-img-top room-card-img"
+                                     alt="{{ room.name }}">
+                            {% else %}
+                                <div class="room-card-img room-card-noimg d-flex align-items-center justify-content-center">
+                                    <i class="bi bi-image text-muted display-5"></i>
+                                </div>
+                            {% endif %}
+
+                            <div class="card-body d-flex flex-column">
+                                <h5 class="card-title">{{ room.name }}</h5>
+
+                                <p class="text-muted small mb-2">
+                                    <i class="bi bi-tag"></i>
+                                    {{ room.get_room_type_display }}
+                                </p>
+
+                                {% if room.description %}
+                                    <p class="card-text small">
+                                        {{ room.description|truncatewords:20 }}
+                                    </p>
+                                {% endif %}
+
+                                <ul class="list-unstyled small text-muted mt-auto mb-3">
+                                    <li>
+                                        <i class="bi bi-people"></i>
+                                        До {{ room.capacity }} чел.
+                                    </li>
+                                    <li>
+                                        <i class="bi bi-cash-coin"></i>
+                                        {{ room.price }} руб.
+                                    </li>
+                                </ul>
+
+                                {% if user.is_authenticated %}
+                                    <a href="{% url 'booking_create' %}?room={{ room.pk }}"
+                                        class="btn btn-primary btn-sm mt-auto">
+                                        Забронировать
+                                    </a>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="alert alert-info">
+                <i class="bi bi-info-circle"></i>
+                Помещений этого типа пока нет. Загляните позже!
+            </div>
+        {% endif %}
+
+    </div>
+</div>
+{% endblock %}

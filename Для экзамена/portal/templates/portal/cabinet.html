@@ -1,0 +1,111 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Личный кабинет - Конференции.РФ{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2><i class="bi bi-person"></i> Личный кабинет</h2>
+    <a href="{% url 'booking_create' %}" class="btn btn-primary">
+        <i class="bi bi-plus-circle"></i> Новая заявка
+    </a>
+</div>
+
+<p class="text-muted">
+    Здравствуйте, <strong>{{ user.full_name }}</strong>!
+    Здесь собраны все ваши заявки на бронирование.
+</p>
+
+{% if bookings %}
+    <div class="row">
+        {% for booking in bookings %}
+            <div class="col-md-6 mb-3">
+                <div class="card h-100 fade-in-up overflow-hidden">
+                    <div class="row g-0">
+                        <div class="col-4">
+                            {% if booking.room.image %}
+                                <img src="{{ booking.room.image.url }}"
+                                     class="booking-thumb"
+                                     alt="{{ booking.room.name }}">
+                            {% else %}
+                                <img src="{% static 'img/rooms/auditorium.jpg' %}"
+                                     class="booking-thumb"
+                                     alt="Аудитория">
+                            {% endif %}
+                        </div>
+
+                        <div class="col-8">
+                            <div class="card-body">
+                                <h5 class="card-title">{{ booking.room.name }}</h5>
+
+                                <p class="card-text mb-1">
+                                    <i class="bi bi-calendar"></i>
+                                    Дата начала:
+                                    <strong>{{ booking.date_start|date:"d.m.Y" }}</strong>
+                                </p>
+
+                                <p class="card-text mb-1">
+                                    <i class="bi bi-credit-card"></i>
+                                    Оплата: {{ booking.get_payment_method_display }}
+                                </p>
+
+                                <p class="card-text mb-1">
+                                    <i class="bi bi-info-circle"></i>
+                                    Статус:
+                                    {% if booking.status == 'new' %}
+                                        <span class="badge bg-secondary">{{ booking.get_status_display }}</span>
+                                    {% elif booking.status == 'assigned' %}
+                                        <span class="badge bg-primary">{{ booking.get_status_display }}</span>
+                                    {% elif booking.status == 'completed' %}
+                                        <span class="badge bg-success">{{ booking.get_status_display }}</span>
+                                    {% elif booking.status == 'rejected' %}
+                                        <span class="badge bg-danger">{{ booking.get_status_display }}</span>
+                                    {% elif booking.status == 'cancelled' %}
+                                        <span class="badge bg-dark">{{ booking.get_status_display }}</span>
+                                    {% endif %}
+                                </p>
+
+                                {% if booking.comment %}
+                                    <p class="card-text small text-muted">
+                                        Комментарий: {{ booking.comment }}
+                                    </p>
+                                {% endif %}
+
+                                <div class="mt-3 d-flex gap-2 flex-wrap">
+                                    {% if booking.status == 'new' %}
+                                        <a href="{% url 'booking_cancel' booking.pk %}"
+                                           class="btn btn-sm btn-outline-danger">
+                                            <i class="bi bi-x-circle"></i> Отменить
+                                        </a>
+                                    {% endif %}
+
+                                    {% if booking.status == 'completed' and not booking.review %}
+                                        <a href="{% url 'review_create' booking.pk %}"
+                                           class="btn btn-sm btn-outline-success">
+                                            <i class="bi bi-star"></i> Оставить отзыв
+                                        </a>
+                                    {% endif %}
+
+                                    {% if booking.review %}
+                                        <span class="badge bg-success">
+                                            <i class="bi bi-star-fill"></i>
+                                            Отзыв: {{ booking.review.rating }}/5
+                                        </span>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <div class="alert alert-info">
+        У вас пока нет заявок.
+        <a href="{% url 'booking_create' %}" class="alert-link">
+            Создать первую заявку
+        </a>.
+    </div>
+{% endif %}
+{% endblock %}

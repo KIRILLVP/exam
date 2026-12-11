@@ -1,0 +1,110 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Главная — Конференции.РФ{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-9 text-center fade-in-up">
+        <div class="p-5 bg-white rounded-4 shadow-sm">
+            <h1 class="display-5 mb-3">
+                <i class="bi bi-calendar-event text-primary"></i>
+                Конференции.РФ
+            </h1>
+
+            <p class="lead text-muted mb-4">
+                Сервис для бронирования: аудитории, коворкинги и другие помещения.
+            </p>
+
+            {% if not user.is_authenticated %}
+                <div class="d-flex gap-2 justify-content-center flex-wrap">
+                    <a href="{% url 'login' %}" class="btn btn-primary btn-lg">
+                        <i class="bi bi-box-arrow-in-right"></i> Войти
+                    </a>
+
+                    <a href="{% url 'register' %}"
+                       class="btn btn-outline-primary btn-lg">
+                        <i class="bi bi-person-plus"></i> Зарегистрироваться
+                    </a>
+                </div>
+            {% else %}
+                <div class="d-flex gap-2 justify-content-center flex-wrap">
+                    <a href="{% url 'cabinet' %}" class="btn btn-primary btn-lg">
+                        <i class="bi bi-person"></i> Личный кабинет
+                    </a>
+
+                    <a href="{% url 'booking_create' %}"
+                       class="btn btn-success btn-lg">
+                        <i class="bi bi-plus-circle"></i> Новая заявка
+                    </a>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<div class="row mt-5 g-3">
+    <div class="col-md-4">
+        <a href="{% url 'room_list_by_type' 'auditorium' %}"
+           class="text-decoration-none">
+            <div class="card h-100 text-center p-3 fade-in-up delay-1 room-category-card">
+                <img src="{% static 'img/rooms/auditorium.jpg' %}"
+                     class="card-img-top room-card-img"
+                     alt="Аудитория">
+
+                <div class="card-body">
+                    <i class="bi bi-building display-5 text-primary"></i>
+                    <h5 class="card-title mt-3">Аудитории</h5>
+                    <p class="card-text text-muted small">
+                        Просторные залы с проекторами и звуком.
+                    </p>
+                </div>
+            </div>
+        </a>
+    </div>
+
+    <div class="col-md-4">
+        <a href="{% url 'room_list_by_type' 'coworking' %}"
+           class="text-decoration-none">
+            <div class="card h-100 text-center p-3 fade-in-up delay-2 room-category-card">
+                <img src="{% static 'img/rooms/coworking.jpg' %}"
+                     class="card-img-top room-card-img"
+                     alt="Коворкинг">
+
+                <div class="card-body">
+                    <i class="bi bi-people display-5 text-success"></i>
+                    <h5 class="card-title mt-3">Коворкинги</h5>
+                    <p class="card-text text-muted small">
+                        Гибкие пространства для командной работы.
+                    </p>
+                </div>
+            </div>
+        </a>
+    </div>
+
+    <div class="col-md-4">
+        <a href="{% url 'room_list_by_type' 'cinema' %}"
+           class="text-decoration-none">
+            <div class="card h-100 text-center p-3 fade-in-up delay-3 room-category-card">
+                <img src="{% static 'img/rooms/cinema.jpg' %}"
+                     class="card-img-top room-card-img"
+                     alt="Кинозал">
+
+                <div class="card-body">
+                    <i class="bi bi-camera-reels display-5 text-danger"></i>
+                    <h5 class="card-title mt-3">Кинозалы</h5>
+                    <p class="card-text text-muted small">
+                        Большие экраны и объёмный звук для мероприятий.
+                    </p>
+                </div>
+            </div>
+        </a>
+    </div>
+</div>
+
+<div class="mt-4">
+    <a href="{% url 'room_list' %}" class="btn btn-outline-secondary">
+        <i class="bi bi-grid"></i> Показать все помещения
+    </a>
+</div>
+{% endblock %}
